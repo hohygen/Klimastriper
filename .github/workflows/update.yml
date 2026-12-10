@@ -1,0 +1,53 @@
+name: Oppdater klimastriper
+
+on:
+  schedule:
+    - cron: '17 6 5 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Hent koden
+        uses: actions/checkout@v4
+
+      - name: Sett opp Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generer nye bilder fra Frost
+        env:
+          FROST_CLIENT_ID: ${{ secrets.FROST_CLIENT_ID }}
+        run: python generate.py
+
+      - name: Samle nettsiden
+        run: |
+          mkdir site
+          cp index.html app.js style.css data.js site/
+          cp -R generated site/generated
+
+      - name: Konfigurer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Last opp nettsiden
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publiser nettsiden
+        id: deployment
+        uses: actions/deploy-pages@v4
