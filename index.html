@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>Klimastriper for Norge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> KLIMASTRIPER <span class="brand-country">/ NORGE</span></a>
+    <a class="top-link" href="#om">Om datasettet <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <div class="eyebrow"><span class="dot"></span> ET KLIMA I ENDRING</div>
+      <h1>Hvert år har<br>en <em>farge.</em></h1>
+      <p>Et visuelt bilde av hvordan temperaturen i Norge har endret seg, én stripe av gangen.</p>
+    </section>
+    <section class="explorer" aria-labelledby="explorer-heading">
+      <div class="section-top">
+        <div><span class="overline">UTFORSK DATAENE</span><h2 id="explorer-heading">Se temperaturutviklingen</h2></div>
+        <span class="source-tag"><span class="dot"></span> DATA FRA METEOROLOGISK INSTITUTT</span>
+      </div>
+      <div class="controls">
+        <div class="control"><label for="region">OMRÅDE</label><select id="region"></select></div>
+        <div class="control"><label for="period">TIDSPERIODE</label><select id="period"><option value="year">År</option><option value="month">Måned</option><option value="season">Sesong</option></select></div>
+        <div class="control" id="detail-control" hidden><label for="detail">VELG PERIODE</label><select id="detail"></select></div>
+        <div class="control"><label for="baseline">NORMALPERIODE</label><select id="baseline"><option value="1991-2020">1991–2020</option><option value="1961-1990">1961–1990</option></select></div>
+      </div>
+      <div id="status" class="status" role="status" hidden></div>
+      <div id="visual" hidden>
+        <div class="chart-heading"><div><span class="overline">TEMPERATURAVVIK FRA NORMALEN</span><h3 id="chart-title"></h3></div><span class="normal">NORMALPERIODE <strong id="baseline-label"></strong></span></div>
+        <img id="stripes" alt="">
+        <div class="year-labels"><span id="first-year"></span><span id="last-year"></span></div>
+        <div class="legend"><span>Kaldere</span><div class="legend-gradient" aria-hidden="true"></div><span>Varmere</span><span class="legend-limit"><span id="limit-low"></span><span>0</span><span id="limit-high"></span></span></div>
+        <div class="chart-footer"><p id="missing"></p><a id="download" download>Last ned bildet <span aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
+    <section class="about" id="om">
+      <div><span class="overline">HVA VISER STRIPENE?</span><h2>Et klima i farger.</h2></div>
+      <div><p>Hver stripe representerer temperaturavviket for ett år, én valgt måned eller én sesong, sammenlignet med valgt normalperiode. Blått er kaldere enn normalen, rødt er varmere.</p>
+        <p>Dataene er Meteorologisk institutts offisielle regionale temperaturserier, hentet fra <a href="https://frost.met.no/">Frost</a>. Avvik fra 1961–1990 er beregnet fra Frost-seriene for 1991–2020, og kan avvike noe på grunn av avrunding. Norge dekker fastlandet. Vinter er desember til februar og merkes med året januar og februar tilhører.</p>
+        <p>År, måneder og sesonger har hver sin symmetriske fargeskala, felles for alle regioner og begge normalperioder. Skalaene beregnes ved oppdatering og klippes ved ytterpunktene. Grått betyr manglende data.</p>
+        <p>Mer om <a href="https://klimaservicesenter.no/kss/vrdata/regionv">regionene og beregningene</a> og <a href="https://www.met.no/vaer-og-klima/klima-siste-150-ar">statistikken</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>KLIMASTRIPER / NORGE</span><span id="updated">Kilde: Meteorologisk institutt</span></footer>
+</body>
+</html>
